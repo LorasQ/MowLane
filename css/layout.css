@@ -1,0 +1,205 @@
+/* Top Navigation */
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-3) var(--space-6);
+  background: var(--trust-green);
+  color: var(--white);
+  position: sticky;
+  top: 0;
+  z-index: var(--z-dropdown);
+  box-shadow: var(--shadow-md);
+}
+
+.nav__logo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-lg);
+  font-weight: var(--font-weight-bold);
+}
+
+.nav__logo svg {
+  width: 28px;
+  height: 28px;
+}
+
+.nav__links {
+  display: flex;
+  gap: var(--space-1);
+}
+
+.nav__link {
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-md);
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-medium);
+  transition: background var(--transition-fast);
+  color: var(--white);
+  opacity: 0.85;
+}
+
+.nav__link:hover,
+.nav__link--active {
+  background: rgba(255,255,255,0.15);
+  opacity: 1;
+}
+
+.nav__user {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.nav__avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-full);
+  background: var(--trust-green-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: var(--font-weight-bold);
+  font-size: var(--text-sm);
+}
+
+/* Main Content */
+.page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--space-8) var(--space-6);
+  min-height: calc(100vh - 56px);
+}
+
+.page__header {
+  margin-bottom: var(--space-8);
+}
+
+.page__title {
+  font-size: var(--text-2xl);
+  color: var(--gray-900);
+  margin-bottom: var(--space-2);
+}
+
+.page__subtitle {
+  font-size: var(--text-base);
+  color: var(--gray-600);
+}
+
+/* Grid layouts */
+.grid {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.grid--2 { grid-template-columns: repeat(2, 1fr); }
+.grid--3 { grid-template-columns: repeat(3, 1fr); }
+.grid--4 { grid-template-columns: repeat(4, 1fr); }
+
+.grid--sidebar {
+  grid-template-columns: 2fr 1fr;
+}
+
+/* Flex helpers */
+.flex { display: flex; }
+.flex--col { flex-direction: column; }
+.flex--wrap { flex-wrap: wrap; }
+.flex--center { align-items: center; justify-content: center; }
+.flex--between { justify-content: space-between; }
+.flex--gap-2 { gap: var(--space-2); }
+.flex--gap-4 { gap: var(--space-4); }
+.flex--gap-6 { gap: var(--space-6); }
+
+/* Role Switcher */
+.role-switcher {
+  position: fixed;
+  bottom: var(--space-6);
+  right: var(--space-6);
+  z-index: var(--z-role-switcher);
+}
+
+.role-switcher__toggle {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-full);
+  background: var(--gray-800);
+  color: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-lg);
+  font-size: var(--text-lg);
+  transition: transform var(--transition-fast);
+}
+
+.role-switcher__toggle:hover {
+  transform: scale(1.1);
+}
+
+.role-switcher__panel {
+  position: absolute;
+  bottom: 56px;
+  right: 0;
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xl);
+  padding: var(--space-4);
+  min-width: 220px;
+  display: none;
+}
+
+.role-switcher__panel.open {
+  display: block;
+}
+
+.role-switcher__heading {
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--gray-500);
+  margin-bottom: var(--space-2);
+  padding-bottom: var(--space-2);
+  border-bottom: 1px solid var(--gray-200);
+}
+
+.role-switcher__option {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  width: 100%;
+  text-align: left;
+  font-size: var(--text-sm);
+  transition: background var(--transition-fast);
+}
+
+.role-switcher__option:hover {
+  background: var(--gray-100);
+}
+
+.role-switcher__option--active {
+  background: var(--trust-green-bg);
+  font-weight: var(--font-weight-medium);
+}
+
+.role-switcher__role {
+  font-size: var(--text-xs);
+  color: var(--gray-500);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .grid--2, .grid--3, .grid--4, .grid--sidebar {
+    grid-template-columns: 1fr;
+  }
+
+  .nav__links {
+    display: none;
+  }
+
+  .page {
+    padding: var(--space-4) var(--space-4);
+  }
+}

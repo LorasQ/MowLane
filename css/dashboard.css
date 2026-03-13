@@ -1,0 +1,132 @@
+/* Dashboard Stats */
+.dashboard-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-4);
+  margin-bottom: var(--space-8);
+}
+
+/* Active Tasks */
+.active-tasks {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.active-task-card {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-5);
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  border: var(--border-width) solid var(--gray-200);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.active-task-card:hover {
+  border-color: var(--trust-green);
+  box-shadow: var(--shadow-md);
+}
+
+.active-task-card__icon {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-md);
+  background: var(--trust-green-bg);
+  color: var(--trust-green);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--text-xl);
+  flex-shrink: 0;
+}
+
+.active-task-card__info {
+  flex: 1;
+  min-width: 0;
+}
+
+.active-task-card__client {
+  font-weight: var(--font-weight-semibold);
+  margin-bottom: var(--space-1);
+}
+
+.active-task-card__meta {
+  font-size: var(--text-sm);
+  color: var(--gray-600);
+  display: flex;
+  gap: var(--space-4);
+}
+
+.active-task-card__team {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.active-task-card__team .avatar {
+  width: 24px;
+  height: 24px;
+  font-size: 10px;
+  margin-left: -6px;
+  border: 2px solid var(--white);
+}
+
+.active-task-card__team .avatar:first-child {
+  margin-left: 0;
+}
+
+/* Profile Settings */
+.profile-settings {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  border: var(--border-width) solid var(--gray-200);
+  padding: var(--space-5);
+}
+
+.profile-settings__section {
+  margin-bottom: var(--space-6);
+}
+
+.profile-settings__section:last-child {
+  margin-bottom: 0;
+}
+
+.profile-settings__label {
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--gray-700);
+  margin-bottom: var(--space-3);
+}
+
+.equipment-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.radius-slider {
+  width: 100%;
+  margin-top: var(--space-2);
+}
+
+.radius-slider input[type="range"] {
+  width: 100%;
+  accent-color: var(--trust-green);
+}
+
+.radius-slider__labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--text-xs);
+  color: var(--gray-500);
+  margin-top: var(--space-1);
+}
+
+@media (max-width: 768px) {
+  .dashboard-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

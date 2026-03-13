@@ -1,0 +1,163 @@
+/* Task Cards Grid */
+.task-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: var(--space-4);
+}
+
+/* Task Card */
+.task-card {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+  border: 2px solid var(--gray-200);
+  transition: all var(--transition-fast);
+  cursor: pointer;
+  position: relative;
+}
+
+.task-card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.task-card--new {
+  border-color: var(--trust-green);
+}
+
+.task-card--unclaimed {
+  border-color: var(--safety-yellow);
+}
+
+.task-card--active {
+  border-color: var(--privacy-blue);
+}
+
+.task-card__status {
+  position: absolute;
+  top: var(--space-3);
+  right: var(--space-3);
+}
+
+.task-card__client {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.task-card__client-name {
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--text-base);
+}
+
+.task-card__client-detail {
+  font-size: var(--text-xs);
+  color: var(--gray-600);
+}
+
+.task-card__description {
+  font-size: var(--text-sm);
+  color: var(--gray-700);
+  margin-bottom: var(--space-4);
+  line-height: 1.5;
+}
+
+.task-card__details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+
+.task-card__detail {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--text-xs);
+  color: var(--gray-600);
+  background: var(--gray-100);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-sm);
+}
+
+.task-card__team-preview {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding-top: var(--space-3);
+  border-top: var(--border-width) solid var(--gray-200);
+  font-size: var(--text-xs);
+  color: var(--gray-600);
+}
+
+.task-card__team-avatars {
+  display: flex;
+}
+
+.task-card__team-avatars .avatar {
+  width: 24px;
+  height: 24px;
+  font-size: 10px;
+  margin-left: -4px;
+  border: 2px solid var(--white);
+}
+
+.task-card__team-avatars .avatar:first-child {
+  margin-left: 0;
+}
+
+.task-card__actions {
+  display: flex;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+}
+
+/* Accept Modal */
+.time-picker {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+
+.time-slot {
+  padding: var(--space-2);
+  text-align: center;
+  border: var(--border-width) solid var(--gray-300);
+  border-radius: var(--radius-md);
+  font-size: var(--text-sm);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.time-slot:hover {
+  border-color: var(--trust-green);
+}
+
+.time-slot--selected {
+  background: var(--trust-green);
+  color: var(--white);
+  border-color: var(--trust-green);
+}
+
+/* Join Modal */
+.join-team-info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin-bottom: var(--space-4);
+}
+
+.join-team-members {
+  display: flex;
+  gap: var(--space-3);
+}
+
+.join-team-member {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--text-xs);
+}
